@@ -11,6 +11,8 @@ Plugin server C# di **Init Studio** per SCP: Secret Laboratory. Applica il poten
 
 ## Compilazione e installazione
 
+La DLL Release precompilata è disponibile in [`dist/NightVisionManager.dll`](dist/NightVisionManager.dll). Per installarla rapidamente, copia quel file in `EXILED/Plugins` del server.
+
 1. Installa il server dedicato 14.2.9 e trova la sua directory `SCPSL_Data/Managed`. Installa [EXILED 9.15.3](https://github.com/ExMod-Team/EXILED/releases/tag/v9.15.3) con i suoi moduli, incluso `Exiled.CustomRoles`. La LabAPI del server è sufficiente.
 2. Compila con l’SDK .NET. Su Windows usa lo stesso comando con il percorso locale tra virgolette.
 
@@ -19,7 +21,7 @@ Plugin server C# di **Init Studio** per SCP: Secret Laboratory. Applica il poten
      -p:SlManagedDir="/percorso/server/SCPSL_Data/Managed"
    ```
 
-3. Copia solo `NightVisionManager/bin/Release/net48/NightVisionManager.dll` in `EXILED/Plugins` e avvia il server. Il plugin genera il YAML commentato in `EXILED/Configs/<porta>/night_vision_manager.yml`. Il bootstrap EXILED ha anche il normale flag di caricamento `is_enabled`.
+3. Copia `dist/NightVisionManager.dll` (oppure `NightVisionManager/bin/Release/net48/NightVisionManager.dll` dopo una compilazione locale) in `EXILED/Plugins` e avvia il server. Il plugin genera il YAML commentato in `EXILED/Configs/<porta>/night_vision_manager.yml`. Il bootstrap EXILED ha anche il normale flag di caricamento `is_enabled`.
 4. Modifica il [YAML operativo](night_vision_manager.yml) del server e usa `nightvision reload` in Remote Admin. Il reload valida il file e la disponibilità dell’ID del keybind prima di applicare le modifiche. Se il file o l’ID sono invalidi, rimane attiva l’ultima configurazione valida. Se il primo caricamento fallisce, correggi il file e ripeti il comando. In caso di conflitto all’avvio il plugin lascia libero il keybind e conserva la modalità console configurata. Cambia l’ID o disattiva il keybind nel YAML, poi ricarica.
 
 ## Accesso al visore
